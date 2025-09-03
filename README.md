@@ -1,69 +1,149 @@
-# React + TypeScript + Vite
+# Exhibition Curator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web application that allows users to search and curate virtual art exhibitions using multiple museum APIs. Users can search artworks from world-renowned museums, save them to collections, and create personalized exhibitions with session persistence.
 
-Currently, two official plugins are available:
+## 🎨 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Phase 1 - Foundation ✅ COMPLETED
+- **Multi-API Integration**: Search artworks from Metropolitan Museum and Rijksmuseum
+- **Advanced Search**: Query by artist, medium, date range, and department
+- **Responsive Design**: Modern UI with Tailwind CSS, works on all devices
+- **Error Handling**: Comprehensive loading states and error management
+- **Rate Limiting**: API throttling to respect service limits
 
-## Expanding the ESLint configuration
+### Phase 2 - Core Functionality ✅ COMPLETED
+- **Collection Management**: Save artworks to persistent collections with localStorage
+- **Favorites System**: Heart icon favorites that automatically add to collection
+- **Remove Functionality**: Minus button to remove artworks from collection
+- **Artwork Details**: Full-screen modal with high-resolution images and metadata
+- **Search History**: Dropdown with recent searches and result counts
+- **Load More**: Pagination to view all search results beyond initial 20
+- **Visual Feedback**: Persistent button states reflecting actual collection status
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Phase 3 - Exhibition Builder (Planned)
+- Exhibition creation interface with drag-and-drop
+- Enhanced UX with accessibility features
+- Performance optimization and PWA features
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🚀 Getting Started
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Installation
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd exhibition-curator
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+2. Install dependencies:
+```bash
+npm install
 ```
+
+3. Create environment file (optional):
+```bash
+cp .env.example .env
+# Add your Rijksmuseum API key if you have one
+VITE_RIJKS_API_KEY=your_api_key_here
+```
+
+4. Start the development server:
+```bash
+npm run dev
+```
+
+5. Open your browser to `http://localhost:5173`
+
+## 🏛️ Museum APIs
+
+### Primary APIs
+- **Metropolitan Museum of Art**: No API key required, public domain images
+- **Rijksmuseum**: Optional API key for enhanced features (free registration)
+
+### API Features
+- Advanced search with filters (artist, medium, date range, department)
+- High-resolution artwork images
+- Comprehensive metadata (title, artist, date, dimensions, etc.)
+- Rate limiting and error handling
+
+## 🎯 Usage
+
+### Search Artworks
+1. Use the search bar to find artworks by keyword
+2. Apply filters for more specific results:
+   - **Artist**: Search by artist name
+   - **Medium**: Filter by artwork type (paintings, sculptures, etc.)
+   - **Date Range**: Specify time periods
+   - **Department**: Browse by museum department
+3. Click "Load More" to see additional results
+
+### Manage Collections
+- **❤️ Favorite**: Click heart icon to favorite (automatically adds to collection)
+- **➕ Add**: Click plus icon to add artwork to collection
+- **➖ Remove**: Click minus icon to remove from collection
+- **📋 View**: Access your collection via the "Collection" page
+
+### View Artwork Details
+- Click any artwork to open detailed modal
+- View high-resolution images
+- Read comprehensive metadata
+- Access original museum source links
+
+## 🛠️ Tech Stack
+
+- **Frontend**: React 18 + TypeScript + Vite
+- **Styling**: Tailwind CSS + Heroicons
+- **State**: React hooks + localStorage
+- **HTTP**: Axios with rate limiting
+- **Routing**: React Router v6
+
+## 📁 Project Structure
+
+```
+src/
+├── components/
+│   ├── artwork/          # Artwork display components
+│   ├── common/           # Shared UI components  
+│   ├── search/           # Search interface
+│   └── exhibition/       # Exhibition builder (Phase 3)
+├── hooks/                # Custom React hooks
+├── pages/                # Main page components
+├── services/             # API services
+├── types/                # TypeScript interfaces
+└── utils/                # Utility functions
+```
+
+## 🧪 Testing
+
+Run the test suite:
+```bash
+npm test
+```
+
+See `TESTING.md` for detailed test results and coverage.
+
+## 📈 Development Status
+
+- ✅ **Phase 1**: Foundation & API Integration (100% Complete)
+- ✅ **Phase 2**: Core Functionality & Collection Management (100% Complete)  
+- ⏳ **Phase 3**: Exhibition Builder & Enhanced UX (Planned)
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+---
+
+*Built with ❤️ for art enthusiasts and museum lovers*

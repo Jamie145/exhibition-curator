@@ -10,7 +10,10 @@ interface ArtworkGridProps {
   error?: string;
   onSelectArtwork?: (artwork: Artwork) => void;
   onToggleFavorite?: (artwork: Artwork) => void;
+  onAddToCollection?: (artwork: Artwork) => void;
+  onRemoveFromCollection?: (artwork: Artwork) => void;
   favoriteIds?: Set<string>;
+  collectionIds?: Set<string>;
   onRetry?: () => void;
   className?: string;
 }
@@ -21,7 +24,10 @@ export const ArtworkGrid: React.FC<ArtworkGridProps> = ({
   error,
   onSelectArtwork,
   onToggleFavorite,
+  onAddToCollection,
+  onRemoveFromCollection,
   favoriteIds = new Set(),
+  collectionIds = new Set(),
   onRetry,
   className = '',
 }) => {
@@ -76,7 +82,10 @@ export const ArtworkGrid: React.FC<ArtworkGridProps> = ({
           artwork={artwork}
           onSelect={onSelectArtwork}
           onToggleFavorite={onToggleFavorite}
+          onAddToCollection={onAddToCollection}
+          onRemoveFromCollection={onRemoveFromCollection}
           isFavorited={favoriteIds.has(artwork.id)}
+          isInCollection={collectionIds.has(artwork.id)}
         />
       ))}
     </div>

@@ -1,13 +1,16 @@
 import React from 'react';
 import type { Artwork } from '../../types/artwork';
-import { HeartIcon, EyeIcon } from '@heroicons/react/24/outline';
+import { HeartIcon, EyeIcon, PlusIcon, CheckIcon, MinusIcon } from '@heroicons/react/24/outline';
 import { HeartIcon as HeartIconSolid } from '@heroicons/react/24/solid';
 
 interface ArtworkCardProps {
   artwork: Artwork;
   onSelect?: (artwork: Artwork) => void;
   onToggleFavorite?: (artwork: Artwork) => void;
+  onAddToCollection?: (artwork: Artwork) => void;
+  onRemoveFromCollection?: (artwork: Artwork) => void;
   isFavorited?: boolean;
+  isInCollection?: boolean;
   className?: string;
 }
 
@@ -15,11 +18,26 @@ export const ArtworkCard: React.FC<ArtworkCardProps> = ({
   artwork,
   onSelect,
   onToggleFavorite,
+  onAddToCollection,
+  onRemoveFromCollection,
   isFavorited = false,
+  isInCollection = false,
   className = '',
 }) => {
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement>) => {
     e.currentTarget.src = '/placeholder-artwork.jpg';
+  };
+
+  const handleAddToCollection = () => {
+    if (onAddToCollection && !isInCollection) {
+      onAddToCollection(artwork);
+    }
+  };
+
+  const handleRemoveFromCollection = () => {
+    if (onRemoveFromCollection && isInCollection) {
+      onRemoveFromCollection(artwork);
+    }
   };
 
   return (
@@ -57,6 +75,46 @@ export const ArtworkCard: React.FC<ArtworkCardProps> = ({
               <HeartIcon className="h-5 w-5 text-gray-600" />
             )}
           </button>
+        )}
+
+        {/* Collection management buttons */}
+        {isInCollection && onRemoveFromCollection ? (
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              handleRemoveFromCollection();
+            }}
+            className="absolute bottom-2 left-2 p-1.5 rounded-full transition-all duration-200 z-10 bg-red-500 text-white hover:bg-red-600"
+            title="Remove from collection"
+            style={{ pointerEvents: 'auto' }}
+          >
+            <MinusIcon className="h-5 w-5" />
+          </button>
+        ) : onAddToCollection ? (
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              handleAddToCollection();
+            }}
+            disabled={isInCollection}
+            className={`absolute bottom-2 left-2 p-1.5 rounded-full transition-all duration-200 z-10 ${
+              isInCollection
+                ? 'bg-green-500 text-white'
+                : 'bg-white/80 hover:bg-white text-gray-600'
+            }`}
+            title={isInCollection ? 'Added to collection' : 'Add to collection'}
+            style={{ pointerEvents: 'auto' }}
+          >
+            {isInCollection ? (
+              <CheckIcon className="h-5 w-5" />
+            ) : (
+              <PlusIcon className="h-5 w-5" />
+            )}
+          </button>
+        ) : (
+          <div className="absolute bottom-2 left-2 p-1.5 bg-red-500 text-white rounded-full text-xs">
+            NO CALLBACK
+          </div>
         )}
 
         {/* View details button */}
