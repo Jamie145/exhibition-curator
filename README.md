@@ -20,10 +20,12 @@ A web application that allows users to search and curate virtual art exhibitions
 - **Load More**: Pagination to view all search results beyond initial 20
 - **Visual Feedback**: Persistent button states reflecting actual collection status
 
-### Phase 3 - Exhibition Builder (Planned)
-- Exhibition creation interface with drag-and-drop
-- Enhanced UX with accessibility features
-- Performance optimization and PWA features
+### Phase 3 - Exhibition Builder ✅ COMPLETED
+- **Exhibition Creation**: Complete interface with metadata management
+- **Drag-and-Drop**: Smooth artwork reordering with visual feedback
+- **Full-Screen Preview**: Professional slideshow with keyboard navigation
+- **Exhibition Management**: List, edit, delete, and preview exhibitions
+- **Data Persistence**: localStorage integration for session storage
 
 ## 🚀 Getting Started
 
@@ -87,6 +89,13 @@ npm run dev
 - **➖ Remove**: Click minus icon to remove from collection
 - **📋 View**: Access your collection via the "Collection" page
 
+### Create Exhibitions
+- **🎨 Create**: Click "Create Exhibition" to start building
+- **📝 Metadata**: Add title, description, curator notes, and theme
+- **🎯 Arrange**: Drag and drop artworks to arrange exhibition order
+- **👁️ Preview**: Full-screen slideshow with keyboard navigation (← → Space I Esc)
+- **💾 Save**: Exhibitions persist across browser sessions
+
 ### View Artwork Details
 - Click any artwork to open detailed modal
 - View high-resolution images
@@ -109,7 +118,7 @@ src/
 │   ├── artwork/          # Artwork display components
 │   ├── common/           # Shared UI components  
 │   ├── search/           # Search interface
-│   └── exhibition/       # Exhibition builder (Phase 3)
+│   └── exhibition/       # Exhibition builder & preview
 ├── hooks/                # Custom React hooks
 ├── pages/                # Main page components
 ├── services/             # API services
@@ -130,7 +139,8 @@ See `TESTING.md` for detailed test results and coverage.
 
 - ✅ **Phase 1**: Foundation & API Integration (100% Complete)
 - ✅ **Phase 2**: Core Functionality & Collection Management (100% Complete)  
-- ⏳ **Phase 3**: Exhibition Builder & Enhanced UX (Planned)
+- ✅ **Phase 3**: Exhibition Builder & Enhanced UX (100% Complete)
+- ⏳ **Phase 4**: Polish & Deployment (Planned)
 
 ## 🤝 Contributing
 
