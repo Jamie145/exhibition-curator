@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { Header } from '../components/common/Header';
+import { useMetaTags } from '../hooks/useMetaTags';
 import { ExhibitionBuilder } from '../components/exhibition/ExhibitionBuilder';
 import { ExhibitionList } from '../components/exhibition/ExhibitionList';
 import { ExhibitionPreview } from '../components/exhibition/ExhibitionPreview';

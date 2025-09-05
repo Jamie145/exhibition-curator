@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ChartBarIcon } from '@heroicons/react/24/outline';
 
 export const Header: React.FC = () => {
   return (
@@ -32,6 +33,13 @@ export const Header: React.FC = () => {
               className="text-gray-500 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium"
             >
               Exhibitions
+            </Link>
+            <Link
+              to="/analytics"
+              className="text-gray-500 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium flex items-center"
+            >
+              <ChartBarIcon className="h-4 w-4 mr-1" />
+              Analytics
             </Link>
           </nav>
 

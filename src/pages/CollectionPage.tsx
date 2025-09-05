@@ -1,10 +1,15 @@
 import React, { useState, useEffect } from 'react';
+import { Header } from '../components/common/Header';
+import { useMetaTags } from '../hooks/useMetaTags';
 import { ArtworkGrid } from '../components/artwork/ArtworkGrid';
 import { ArtworkModal } from '../components/artwork/ArtworkModal';
 import type { Artwork } from '../types/artwork';
 import { HeartIcon, PlusIcon, MinusIcon } from '@heroicons/react/24/outline';
 
 export const CollectionPage: React.FC = () => {
+  // Initialize meta tags for collection page
+  useMetaTags();
+  
   const [collection, setCollection] = useState<Artwork[]>([]);
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
   const [selectedArtwork, setSelectedArtwork] = useState<Artwork | null>(null);

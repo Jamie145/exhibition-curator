@@ -84,7 +84,7 @@ export const SearchInterface: React.FC<SearchInterfaceProps> = ({
           
           {/* Search History Dropdown */}
           {showHistory && searchHistory.length > 0 && (
-            <div className="absolute top-full left-0 right-0 z-10 mt-1">
+            <div className="absolute top-full left-0 right-0 z-50 mt-1 shadow-xl">
               <SearchHistory
                 history={searchHistory}
                 onSelectSearch={handleSelectFromHistory}

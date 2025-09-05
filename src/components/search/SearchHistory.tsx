@@ -46,15 +46,15 @@ export const SearchHistory: React.FC<SearchHistoryProps> = ({
   };
 
   return (
-    <div className="bg-white border border-gray-200 rounded-lg shadow-sm">
-      <div className="flex items-center justify-between p-3 border-b border-gray-200">
+    <div className="bg-white border border-gray-300 rounded-lg shadow-lg ring-1 ring-black ring-opacity-5">
+      <div className="flex items-center justify-between p-3 border-b border-gray-200 bg-gray-50 rounded-t-lg">
         <div className="flex items-center">
-          <ClockIcon className="h-4 w-4 text-gray-400 mr-2" />
-          <span className="text-sm font-medium text-gray-700">Recent Searches</span>
+          <ClockIcon className="h-4 w-4 text-gray-500 mr-2" />
+          <span className="text-sm font-semibold text-gray-800">Recent Searches</span>
         </div>
         <button
           onClick={onClearHistory}
-          className="text-xs text-gray-500 hover:text-gray-700"
+          className="text-xs text-gray-600 hover:text-gray-800 font-medium"
         >
           Clear all
         </button>

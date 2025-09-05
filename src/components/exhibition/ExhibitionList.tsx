@@ -1,11 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
 import type { Exhibition } from '../../types/exhibition';
+import { ShareExhibitionModal } from './ShareExhibitionModal';
+import { PrintExhibitionModal } from './PrintExhibitionModal';
 import { 
   EyeIcon, 
   PencilIcon, 
   TrashIcon,
   CalendarIcon,
-  PhotoIcon
+  PhotoIcon,
+  ShareIcon,
+  PrinterIcon
 } from '@heroicons/react/24/outline';
 
 interface ExhibitionListProps {
@@ -21,12 +25,36 @@ export const ExhibitionList: React.FC<ExhibitionListProps> = ({
   onDeleteExhibition,
   onPreviewExhibition,
 }) => {
+  const [shareModalOpen, setShareModalOpen] = useState(false);
+  const [printModalOpen, setPrintModalOpen] = useState(false);
+  const [selectedExhibition, setSelectedExhibition] = useState<Exhibition | null>(null);
+
   const formatDate = (date: Date) => {
     return new Intl.DateTimeFormat('en-US', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
     }).format(date);
+  };
+
+  const handleShareExhibition = (exhibition: Exhibition) => {
+    setSelectedExhibition(exhibition);
+    setShareModalOpen(true);
+  };
+
+  const handlePrintExhibition = (exhibition: Exhibition) => {
+    setSelectedExhibition(exhibition);
+    setPrintModalOpen(true);
+  };
+
+  const handleCloseShareModal = () => {
+    setShareModalOpen(false);
+    setSelectedExhibition(null);
+  };
+
+  const handleClosePrintModal = () => {
+    setPrintModalOpen(false);
+    setSelectedExhibition(null);
   };
 
   if (exhibitions.length === 0) {
@@ -111,13 +139,31 @@ export const ExhibitionList: React.FC<ExhibitionListProps> = ({
 
             {/* Action Buttons */}
             <div className="flex items-center justify-between pt-3 border-t border-gray-100">
-              <button
-                onClick={() => onPreviewExhibition(exhibition)}
-                className="inline-flex items-center px-3 py-1.5 border border-gray-300 text-xs font-medium rounded text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-              >
-                <EyeIcon className="h-4 w-4 mr-1" />
-                Preview
-              </button>
+              <div className="flex space-x-2">
+                <button
+                  onClick={() => onPreviewExhibition(exhibition)}
+                  className="inline-flex items-center px-3 py-1.5 border border-gray-300 text-xs font-medium rounded text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                >
+                  <EyeIcon className="h-4 w-4 mr-1" />
+                  Preview
+                </button>
+                
+                <button
+                  onClick={() => handleShareExhibition(exhibition)}
+                  className="inline-flex items-center px-3 py-1.5 border border-gray-300 text-xs font-medium rounded text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                >
+                  <ShareIcon className="h-4 w-4 mr-1" />
+                  Share
+                </button>
+                
+                <button
+                  onClick={() => handlePrintExhibition(exhibition)}
+                  className="inline-flex items-center px-3 py-1.5 border border-gray-300 text-xs font-medium rounded text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                >
+                  <PrinterIcon className="h-4 w-4 mr-1" />
+                  Print
+                </button>
+              </div>
               
               <div className="flex space-x-2">
                 <button
@@ -144,6 +190,24 @@ export const ExhibitionList: React.FC<ExhibitionListProps> = ({
           </div>
         </div>
       ))}
+      
+      {/* Share Modal */}
+      {selectedExhibition && (
+        <ShareExhibitionModal
+          exhibition={selectedExhibition}
+          isOpen={shareModalOpen}
+          onClose={handleCloseShareModal}
+        />
+      )}
+
+      {/* Print Modal */}
+      {selectedExhibition && (
+        <PrintExhibitionModal
+          exhibition={selectedExhibition}
+          isOpen={printModalOpen}
+          onClose={handleClosePrintModal}
+        />
+      )}
     </div>
   );
 };

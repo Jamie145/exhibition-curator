@@ -1,0 +1,47 @@
+{
+  "name": "Exhibition Curator",
+  "short_name": "ExhibitionCurator",
+  "description": "Create and curate virtual art exhibitions using artworks from world-renowned museums",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3B82F6",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en",
+  "categories": ["education", "entertainment", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/vite.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Search Artworks",
+      "short_name": "Search",
+      "description": "Search for artworks from museum collections",
+      "url": "/"
+    },
+    {
+      "name": "My Collection",
+      "short_name": "Collection",
+      "description": "View your saved artwork collection",
+      "url": "/collection"
+    },
+    {
+      "name": "My Exhibitions",
+      "short_name": "Exhibitions",
+      "description": "Manage your curated exhibitions",
+      "url": "/exhibitions"
+    }
+  ]
+}

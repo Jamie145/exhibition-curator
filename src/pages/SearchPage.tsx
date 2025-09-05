@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { Header } from '../components/common/Header';
 import { SearchInterface } from '../components/search/SearchInterface';
+import { useMetaTags } from '../hooks/useMetaTags';
 import { ArtworkGrid } from '../components/artwork/ArtworkGrid';
 import { ArtworkModal } from '../components/artwork/ArtworkModal';
 import type { SearchFilters, SearchResults, Artwork } from '../types/artwork';
@@ -8,6 +10,9 @@ import { useApi } from '../hooks/useApi';
 import { useSearchHistory } from '../hooks/useSearchHistory';
 
 export const SearchPage: React.FC = () => {
+  // Initialize meta tags for search page
+  useMetaTags();
+  
   const [searchResults, setSearchResults] = useState<SearchResults | null>(null);
   const [collection, setCollection] = useState<Artwork[]>([]);
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
@@ -152,13 +157,46 @@ export const SearchPage: React.FC = () => {
         <SearchInterface 
           onSearch={handleSearch} 
           loading={loading}
-          searchHistory={searchHistory}
+          searchHistory={[]}
           onSelectFromHistory={handleSearch}
           onRemoveFromHistory={removeFromHistory}
           onClearHistory={clearHistory}
           getSearchLabel={getSearchLabel}
         />
       </div>
+
+      {/* Recent Searches Section */}
+      {searchHistory.length > 0 && !searchResults && (
+        <div className="mb-8">
+          <div className="bg-gray-50 rounded-lg p-4">
+            <h3 className="text-lg font-medium text-gray-900 mb-4">Recent Searches</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              {searchHistory.slice(0, 6).map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => handleSearch(item.filters)}
+                  className="text-left p-3 bg-white rounded-md border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-colors"
+                >
+                  <div className="text-sm font-medium text-gray-900 truncate">
+                    {getSearchLabel(item.filters)}
+                  </div>
+                  <div className="text-xs text-gray-500 mt-1">
+                    {item.resultCount !== undefined && `${item.resultCount} results`}
+                  </div>
+                </button>
+              ))}
+            </div>
+            {searchHistory.length > 6 && (
+              <button
+                onClick={clearHistory}
+                className="mt-3 text-sm text-gray-500 hover:text-gray-700"
+              >
+                Clear all recent searches
+              </button>
+            )}
+          </div>
+        </div>
+      )}
 
       {searchResults && (
         <div className="mb-4">

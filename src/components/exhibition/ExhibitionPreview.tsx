@@ -13,6 +13,7 @@ import {
 interface ExhibitionPreviewProps {
   exhibition: Exhibition;
   onClose: () => void;
+  isSharedView?: boolean;
 }
 
 export const ExhibitionPreview: React.FC<ExhibitionPreviewProps> = ({

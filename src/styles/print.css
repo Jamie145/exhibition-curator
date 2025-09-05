@@ -1,0 +1,179 @@
+/* Print-friendly styles for exhibitions */
+@media print {
+  /* Hide non-essential elements */
+  .no-print,
+  .print-hidden,
+  header,
+  nav,
+  .navigation-controls,
+  .settings-panel,
+  .modal-backdrop,
+  .action-buttons,
+  button:not(.print-button) {
+    display: none !important;
+  }
+
+  /* Ensure colors print correctly */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    font-family: 'Times New Roman', serif !important;
+    font-size: 12pt !important;
+    line-height: 1.4 !important;
+    color: #000 !important;
+    background: white !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Exhibition layout */
+  .exhibition-print {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 20pt !important;
+  }
+
+  .exhibition-header {
+    text-align: center;
+    margin-bottom: 30pt;
+    border-bottom: 2pt solid #000;
+    padding-bottom: 15pt;
+  }
+
+  .exhibition-title {
+    font-size: 24pt !important;
+    font-weight: bold !important;
+    margin-bottom: 10pt !important;
+    color: #000 !important;
+  }
+
+  .exhibition-description {
+    font-size: 14pt !important;
+    font-style: italic !important;
+    margin-bottom: 10pt !important;
+    color: #333 !important;
+  }
+
+  .exhibition-meta {
+    font-size: 11pt !important;
+    color: #666 !important;
+  }
+
+  /* Artwork grid for print */
+  .artwork-print-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 20pt !important;
+    margin-top: 20pt !important;
+  }
+
+  .artwork-print-item {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    margin-bottom: 20pt !important;
+    border: 1pt solid #ccc !important;
+    padding: 10pt !important;
+  }
+
+  .artwork-print-image {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 200pt !important;
+    object-fit: contain !important;
+    margin-bottom: 10pt !important;
+    border: 1pt solid #ddd !important;
+  }
+
+  .artwork-print-title {
+    font-size: 14pt !important;
+    font-weight: bold !important;
+    margin-bottom: 5pt !important;
+    color: #000 !important;
+  }
+
+  .artwork-print-artist {
+    font-size: 12pt !important;
+    font-style: italic !important;
+    margin-bottom: 3pt !important;
+    color: #333 !important;
+  }
+
+  .artwork-print-details {
+    font-size: 10pt !important;
+    color: #666 !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Page breaks */
+  .page-break {
+    page-break-before: always !important;
+  }
+
+  .avoid-break {
+    page-break-inside: avoid !important;
+  }
+
+  /* Footer for each page */
+  @page {
+    margin: 0.75in;
+    @bottom-center {
+      content: "Exhibition Curator - Page " counter(page);
+      font-size: 10pt;
+      color: #666;
+    }
+  }
+
+  /* Single artwork per page layout */
+  .artwork-slideshow-print .artwork-print-item {
+    page-break-before: always !important;
+    grid-column: 1 / -1 !important;
+    text-align: center !important;
+    padding: 40pt !important;
+  }
+
+  .artwork-slideshow-print .artwork-print-image {
+    max-height: 400pt !important;
+    margin: 0 auto 20pt auto !important;
+    display: block !important;
+  }
+
+  .artwork-slideshow-print .artwork-print-title {
+    font-size: 18pt !important;
+    margin-bottom: 10pt !important;
+  }
+
+  .artwork-slideshow-print .artwork-print-artist {
+    font-size: 16pt !important;
+    margin-bottom: 15pt !important;
+  }
+
+  .artwork-slideshow-print .artwork-print-details {
+    font-size: 12pt !important;
+    text-align: left !important;
+    max-width: 400pt !important;
+    margin: 0 auto !important;
+  }
+
+  /* Curator notes section */
+  .curator-notes-print {
+    page-break-before: always !important;
+    padding: 20pt !important;
+  }
+
+  .curator-notes-title {
+    font-size: 18pt !important;
+    font-weight: bold !important;
+    margin-bottom: 15pt !important;
+    border-bottom: 1pt solid #000 !important;
+    padding-bottom: 5pt !important;
+  }
+
+  .curator-notes-content {
+    font-size: 12pt !important;
+    line-height: 1.6 !important;
+    white-space: pre-wrap !important;
+  }
+}
