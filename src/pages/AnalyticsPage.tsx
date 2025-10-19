@@ -68,7 +68,7 @@ export const AnalyticsPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Header />
+      
       
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
@@ -117,6 +117,7 @@ export const AnalyticsPage: React.FC = () => {
             </div>
           </div>
         </div>
+
 
         {view === 'summary' ? (
           <div className="space-y-8">
@@ -211,3 +212,5 @@ export const AnalyticsPage: React.FC = () => {
     </div>
   );
 };
+
+
